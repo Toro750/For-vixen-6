@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will you be my girlfriend?</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #d6e4ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .envelope {
+      width: 280px;
+      height: 180px;
+      background: #ff9ecb;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .envelope:active {
+      transform: scale(0.97);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-bottom: 90px solid #ff70a6;
+    }
+
+    .paper {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      color: #ff4f8b;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .btns {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff7eb9, #ff65a3);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      overflow: hidden;
+      pointer-events: none;
+      display: none;
+    }
+
+    .confetti span {
+      position: absolute;
+      width: 8px; height: 8px;
+      background: pink;
+      animation: fall 2s linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="paper" id="paper">
+      <h1>Hey beautiful 💖</h1>
+      <p>I really admire you — your voice, your smile, your vibe — everything about you feels perfect to me.<br><br>
+      Will you be my girlfriend?</p>
+      <div class="btns">
+        <button id="yes1">Yes 💞</button>
+        <button id="yes2">Yes, always 🌸</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const paper = document.getElementById('paper');
+    const confetti = document.getElementById('confetti');
+
+    envelope.addEventListener('click', () => {
+      envelope.querySelector('.flap').style.display = 'none';
+      paper.style.display = 'block';
+    });
+
+    function startConfetti() {
+      confetti.style.display = 'block';
+      for (let i = 0; i < 30; i++) {
+        const c = document.createElement('span');
+        c.style.left = Math.random() * 100 + '%';
+        c.style.background = `hsl(${Math.random()*360},70%,70%)`;
+        c.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        confetti.appendChild(c);
+        setTimeout(() => c.remove(), 2000);
+      }
+    }
+
+    document.getElementById('yes1').onclick = startConfetti;
+    document.getElementById('yes2').onclick = startConfetti;
+  </script>
+</body>
+</html>
